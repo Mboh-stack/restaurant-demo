@@ -627,3 +627,117 @@ body {
   color: #9aaba0;
   margin-bottom: 8px;
 }
+
+/* ─── Order Tracking ──────────────────────────────────── */
+.tracking-step {
+  width: 100%;
+}
+
+.tracking-timeline {
+  display: flex;
+  list-style: none;
+  width: 100%;
+  margin: 20px 0 24px;
+}
+
+.tracking-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  position: relative;
+}
+
+.tracking-stage::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: #e8e4df;
+  z-index: 0;
+}
+
+.tracking-stage:first-child::before {
+  content: none;
+}
+
+.tracking-stage.done::before {
+  background: #00c1b2;
+}
+
+.tracking-stage-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1efeb;
+  color: #9aaba0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tracking-stage.done .tracking-stage-icon {
+  background: #00c1b2;
+  color: white;
+}
+
+.tracking-stage.active .tracking-stage-icon {
+  background: #e6faf8;
+  color: #00c1b2;
+  border: 2px solid #00c1b2;
+  animation: eta-pulse 1.8s ease-in-out infinite;
+}
+
+.tracking-stage-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9aaba0;
+}
+
+.tracking-stage.active .tracking-stage-label,
+.tracking-stage.done .tracking-stage-label {
+  color: #1a271f;
+}
+
+.tracking-route {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: #e8e4df;
+  border-radius: 999px;
+  margin: 12px 0 16px;
+}
+
+.tracking-route-bar {
+  height: 100%;
+  background: #00c1b2;
+  border-radius: 999px;
+  transition: width 0.2s linear;
+}
+
+.tracking-route-scooter {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.1rem;
+  transition: left 0.2s linear;
+}
+
+.tracking-eta {
+  font-size: 0.95rem;
+  color: #6b7c71;
+  font-weight: 600;
+}
+
+.tracking-eta strong {
+  color: #1a271f;
+  font-weight: 800;
+}
